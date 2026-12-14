@@ -7,7 +7,7 @@
 | Le **code** JavaScript/CSS du widget (Pages) | Les **données** du document Grist |
 | Le fait qu’un widget Pilotage existe (si on inspecte le JS) | Clés API Grist / LLM (aucune dans le bundle) |
 
-Ouvrir `https://…github.io/pilotage_studios_grist/` **seul** (hors iframe Grist) :
+Ouvrir `https://dantes-org.github.io/pilotage_studios/` **seul** (hors iframe Grist) :
 
 - n’affiche **pas** l’UI métier (pas de menu, pas d’Alert) — page morte « Rien à afficher. » (`NothingHerePage` via `getEmbedTrust`) ;
 - n’affiche aucune ligne métier : pas de session Grist, pas de `postMessage` parent.

@@ -2,7 +2,7 @@
 
 Documentation **métier** du widget (parcours, règles, données Grist, limites). Complète [`AGENTS.md`](../AGENTS.md) (référence **technique**) et [`SECURITY.md`](../SECURITY.md).
 
-App sœur (hors iframe) : [pilotage_studios](https://github.com/DNUM-SocialGouv/pilotage_studios) — doc complète sous `docs/fonctionnel/` de ce dépôt.
+Hébergement temporaire : [Dantes-org/pilotage_studios](https://github.com/Dantes-org/pilotage_studios). Doc complète sous `docs/fonctionnel/` de ce dépôt.
 
 ## Public visé
 

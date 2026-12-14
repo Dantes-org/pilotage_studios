@@ -16,7 +16,7 @@ Données fictives. Pas de connexion Grist. Pas d’écriture.
 Lien **raw.githack** (rendu HTML avec `Content-Type: text/html`) — branche
 de travail ou `main` après merge :
 
-- [Gabarit drawer prestation Malt (main)](https://raw.githack.com/DNUM-SocialGouv/pilotage_studios_grist/main/design/prestation-malt/gabarit-drawer-prestation-malt.html)
+- [Gabarit drawer prestation Malt (main)](https://raw.githack.com/Dantes-org/pilotage_studios/main/design/prestation-malt/gabarit-drawer-prestation-malt.html)
 
 Ne pas utiliser jsDelivr pour les `.html` de ce dépôt : il sert souvent
 `text/plain`, donc le navigateur affiche le **code source** au lieu du dessin.
@@ -35,7 +35,7 @@ au build → GitHub Pages après merge sur `main`.
 
 ## URL Pages (après merge)
 
-- [Gabarit drawer](https://dnum-socialgouv.github.io/pilotage_studios_grist/design/prestation-malt/gabarit-drawer-prestation-malt.html)
+- [Gabarit drawer](https://dantes-org.github.io/pilotage_studios/design/prestation-malt/gabarit-drawer-prestation-malt.html)
 
 ## Hors scope
 

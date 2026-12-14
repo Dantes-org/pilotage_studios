@@ -48,8 +48,8 @@ Dans le terminal VS Code, **commande par commande** :
 
 ```bash
 cd ~/work
-git clone -b feat/assistant-pilotage-essai https://github.com/DNUM-SocialGouv/pilotage_studios_grist.git
-cd pilotage_studios_grist/services/assistant-essai
+git clone https://github.com/Dantes-org/pilotage_studios.git
+cd pilotage_studios/services/assistant-essai
 
 python -m venv .venv
 source .venv/bin/activate
@@ -89,7 +89,7 @@ Avant de relancer : `git pull` sur la branche qui contient `parc_facts.py`.
 ### C. Démarrer le serveur
 
 ```bash
-cd ~/work/pilotage_studios_grist/services/assistant-essai
+cd ~/work/pilotage_studios/services/assistant-essai
 source .venv/bin/activate
 set -a && source .env && set +a
 uvicorn app:app --host 0.0.0.0 --port 5000
@@ -117,7 +117,7 @@ Attendu : `"ok":true`, `"litellmConfigured":true`, `"runtime":"python"`, `"parcC
 Puis question (avec le secret du `.env`) :
 
 ```bash
-cd ~/work/pilotage_studios_grist/services/assistant-essai
+cd ~/work/pilotage_studios/services/assistant-essai
 set -a && source .env && set +a
 
 curl -s http://127.0.0.1:5000/v1/ask \
@@ -166,7 +166,7 @@ Attendu : `{"message":"…","data":null}`.
 Dans le `.env` Onyxia (puis relancer uvicorn) :
 
 ```bash
-CORS_ORIGINS=http://localhost:5175,https://dnum-socialgouv.github.io
+CORS_ORIGINS=http://localhost:5175,https://dantes-org.github.io
 ```
 
 Sans cela, le navigateur bloque les appels depuis le widget vers l’URL `…-user…`.

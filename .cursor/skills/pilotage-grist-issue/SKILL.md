@@ -1,16 +1,16 @@
 ---
 name: pilotage-grist-issue
-description: Traite une issue GitHub du dépôt DNUM-SocialGouv/pilotage_studios_grist (Custom Widget Grist). Use when the user asks to implement or fix an issue on pilotage_studios_grist.
+description: Traite une issue GitHub du dépôt Dantes-org/pilotage_studios (Custom Widget Grist). Use when the user asks to implement or fix an issue on pilotage_studios.
 ---
 
-# Traiter une issue — pilotage_studios_grist
+# Traiter une issue — pilotage_studios
 
 1. Relire **[AGENTS.md](../../../AGENTS.md)** (iframe, MemoryRouter, allowlist, hors-scope).
 2. Consulter **[docs/README.md](../../../docs/README.md)** et le protocole **[DOC-FONCTIONNEL.md](DOC-FONCTIONNEL.md)**.
 3. **Kanban** (si sujet **produit / correctif visible** utilisateurs ; sinon `N/A kanban : …`) : lire skill **[pilotage-grist-kanban](../pilotage-grist-kanban/SKILL.md)** — matcher / proposer create ou `backlog`→`en_cours` ; **HITL** avant écriture MCP.
 
 ```bash
-gh issue view <NUM> --repo DNUM-SocialGouv/pilotage_studios_grist
+gh issue view <NUM> --repo Dantes-org/pilotage_studios
 ```
 
 ## Contraintes

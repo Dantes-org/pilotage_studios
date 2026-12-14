@@ -24,7 +24,7 @@ const LITELLM_MODEL = process.env.LITELLM_MODEL || "mistral-small";
 const SHARED_SECRET = process.env.ASSISTANT_SHARED_SECRET || "";
 const CORS_ORIGINS = (
   process.env.CORS_ORIGINS ||
-  "http://localhost:5175,https://dnum-socialgouv.github.io"
+  "http://localhost:5175,https://dantes-org.github.io"
 )
   .split(",")
   .map((s) => s.trim())

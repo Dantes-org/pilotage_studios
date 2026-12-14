@@ -22,7 +22,7 @@ La config est gardée dans **sessionStorage** de l’onglet (pas dans git, pas l
 Le serveur doit autoriser l’origine du widget. Dans le `.env` du service :
 
 ```bash
-CORS_ORIGINS=http://localhost:5175,https://dnum-socialgouv.github.io
+CORS_ORIGINS=http://localhost:5175,https://dantes-org.github.io
 ```
 
 Puis **relancer** uvicorn. Si vous servez le widget depuis une autre URL Pages / preview, ajoutez-la.

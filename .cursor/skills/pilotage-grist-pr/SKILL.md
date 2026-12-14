@@ -1,9 +1,9 @@
 ---
 name: pilotage-grist-pr
-description: Ouvre ou merge une PR pour DNUM-SocialGouv/pilotage_studios_grist. Use when creating or merging a pull request on the Grist widget repo.
+description: Ouvre ou merge une PR pour Dantes-org/pilotage_studios. Use when creating or merging a pull request on the Grist widget repo.
 ---
 
-# Pull request — pilotage_studios_grist
+# Pull request — pilotage_studios
 
 **`main` est protégée** : pas de push direct. Toute modification passe par une PR.
 
@@ -27,7 +27,7 @@ Corps = **source unique** [`.github/pull_request_template.md`](../../../.github/
 ```bash
 git push -u origin HEAD
 
-gh pr create --repo DNUM-SocialGouv/pilotage_studios_grist \
+gh pr create --repo Dantes-org/pilotage_studios \
   --title "…" \
   --body "$(cat <<'EOF'
 ## En clair

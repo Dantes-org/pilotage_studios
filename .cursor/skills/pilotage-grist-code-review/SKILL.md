@@ -1,9 +1,9 @@
 ---
 name: pilotage-grist-code-review
-description: Revue de code avant merge pour DNUM-SocialGouv/pilotage_studios_grist (widget Grist, DSFR, sécurité secrets).
+description: Revue de code avant merge pour Dantes-org/pilotage_studios (widget Grist, DSFR, sécurité secrets).
 ---
 
-# Revue — pilotage_studios_grist
+# Revue — pilotage_studios
 
 **Seul skill de revue autorisé** pour ce dépôt — ne pas utiliser le skill user générique `~/.cursor/skills/code-review`.
 
