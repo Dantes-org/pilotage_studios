@@ -1,8 +1,8 @@
 # Pilotage studios — Custom Widget Grist
 
 Interface DSFR embarquée dans [Grist](https://grist.numerique.gouv.fr) (document pilotage V2).  
-Repo : [DNUM-SocialGouv/pilotage_studios_grist](https://github.com/DNUM-SocialGouv/pilotage_studios_grist)  
-App sœur (hors iframe) : [pilotage_studios](https://github.com/DNUM-SocialGouv/pilotage_studios)
+Repo (hébergement temporaire) : [Dantes-org/pilotage_studios](https://github.com/Dantes-org/pilotage_studios)  
+Ancien dépôt DNUM fermé ; un repo rattaché à la DNUM est prévu plus tard.
 
 ## Sécurité (lire en premier)
 
@@ -21,7 +21,7 @@ Documentation :
 
 1. `npm ci && npm run dev` → `http://localhost:5175` (test)  
    ou URL Pages (stable, sans `?v=`) :  
-   `https://dnum-socialgouv.github.io/pilotage_studios_grist/`  
+   `https://dantes-org.github.io/pilotage_studios/`  
    Après un déploiement, un auto-bust (`version.json`) recharge l’iframe si le cache est périmé.
 2. Widget **Custom** → **URL personnalisée**
 3. Accès **full** (lecture tables liées via `docApi.fetchTable`)
@@ -43,4 +43,3 @@ npm run lint
 - Navigation (sans Header/Footer) + **PA**, **BDC**, **Missions** (liste + fiche) + feedback
 - Accueil : kanban Grist (`Kanban`) + conversation dans le drawer (`Kanban_commentaires`) — lien GitHub optionnel ; Admin change la colonne
 - Doc parcours : [docs/](docs/README.md) · **Grist-first** : voir [AGENTS.md](AGENTS.md) §2
-- Prochaine priorité métier : [prestations #31](https://github.com/DNUM-SocialGouv/pilotage_studios_grist/issues/31) (pas Produits en premier)

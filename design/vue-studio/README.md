@@ -18,13 +18,13 @@ Données fictives. Pas de météo Weekly. Pas de connexion Grist.
 
 Liens **jsDelivr** (rendu HTML, pas le code source) — branche `spike/vue-studio-prototypes-html` :
 
-- [Constellation](https://cdn.jsdelivr.net/gh/DNUM-SocialGouv/pilotage_studios_grist@spike/vue-studio-prototypes-html/design/vue-studio/prototype-constellation-studio.html)
-- [Orbites](https://cdn.jsdelivr.net/gh/DNUM-SocialGouv/pilotage_studios_grist@spike/vue-studio-prototypes-html/design/vue-studio/prototype-orbites-studio.html)
+- [Constellation](https://cdn.jsdelivr.net/gh/Dantes-org/pilotage_studios@spike/vue-studio-prototypes-html/design/vue-studio/prototype-constellation-studio.html)
+- [Orbites](https://cdn.jsdelivr.net/gh/Dantes-org/pilotage_studios@spike/vue-studio-prototypes-html/design/vue-studio/prototype-orbites-studio.html)
 
 Secours [raw.githack](https://raw.githack.com/) (mêmes chemins) :
 
-- [Constellation](https://raw.githack.com/DNUM-SocialGouv/pilotage_studios_grist/spike/vue-studio-prototypes-html/design/vue-studio/prototype-constellation-studio.html)
-- [Orbites](https://raw.githack.com/DNUM-SocialGouv/pilotage_studios_grist/spike/vue-studio-prototypes-html/design/vue-studio/prototype-orbites-studio.html)
+- [Constellation](https://raw.githack.com/Dantes-org/pilotage_studios/spike/vue-studio-prototypes-html/design/vue-studio/prototype-constellation-studio.html)
+- [Orbites](https://raw.githack.com/Dantes-org/pilotage_studios/spike/vue-studio-prototypes-html/design/vue-studio/prototype-orbites-studio.html)
 
 Les liens blob GitHub (`…/blob/…`) montrent le **code**, pas le rendu — à éviter pour le feedback.
 
@@ -44,10 +44,10 @@ Les mêmes fichiers sont aussi sous `public/design/vue-studio/` : Vite les copie
 
 ## URLs Pages (après merge)
 
-Base : `https://dnum-socialgouv.github.io/pilotage_studios_grist/`
+Base : `https://dantes-org.github.io/pilotage_studios/`
 
-- [Constellation](https://dnum-socialgouv.github.io/pilotage_studios_grist/design/vue-studio/prototype-constellation-studio.html)
-- [Orbites](https://dnum-socialgouv.github.io/pilotage_studios_grist/design/vue-studio/prototype-orbites-studio.html)
+- [Constellation](https://dantes-org.github.io/pilotage_studios/design/vue-studio/prototype-constellation-studio.html)
+- [Orbites](https://dantes-org.github.io/pilotage_studios/design/vue-studio/prototype-orbites-studio.html)
 
 ## Hors scope
 

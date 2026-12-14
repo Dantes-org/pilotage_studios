@@ -18,8 +18,8 @@ Issue : [#138](https://github.com/DNUM-SocialGouv/pilotage_studios_grist/issues/
 
 ```bash
 cd ~/work
-git clone -b feat/assistant-pilotage-essai https://github.com/DNUM-SocialGouv/pilotage_studios_grist.git
-cd pilotage_studios_grist/services/assistant-essai
+git clone https://github.com/Dantes-org/pilotage_studios.git
+cd pilotage_studios/services/assistant-essai
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env && nano .env   # coller la sauvegarde privée des secrets

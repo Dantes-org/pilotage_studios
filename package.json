@@ -1,12 +1,12 @@
 {
-  "name": "pilotage_studios_grist",
+  "name": "pilotage_studios",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "description": "Custom Widget Grist — Pilotage studios SDPC (navigation iframe, sans Header/Footer)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/DNUM-SocialGouv/pilotage_studios_grist.git"
+    "url": "https://github.com/Dantes-org/pilotage_studios.git"
   },
   "scripts": {
     "dev": "vite --port 5175 --strictPort",

@@ -63,7 +63,7 @@ def _debug() -> bool:
 def _cors_origins() -> list:
     raw = _env(
         "CORS_ORIGINS",
-        "http://localhost:5175,https://dnum-socialgouv.github.io",
+        "http://localhost:5175,https://dantes-org.github.io",
     )
     return [o.strip() for o in raw.split(",") if o.strip()]
 

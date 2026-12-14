@@ -1,11 +1,11 @@
 # AGENTS.md — Pilotage studios Grist (Custom Widget)
 
-Document de référence **technique** pour les agents Cursor sur **ce** dépôt (`pilotage_studios_grist`).
+Document de référence **technique** pour les agents Cursor sur **ce** dépôt (`Dantes-org/pilotage_studios` — hébergement temporaire hors DNUM).
 
 Doc **métier** (parcours) : [`docs/README.md`](docs/README.md).  
 Sécurité : [`SECURITY.md`](SECURITY.md).
 
-Repo sœur de [pilotage_studios](https://github.com/DNUM-SocialGouv/pilotage_studios) : même document Grist, **code séparé**, rendu dans une **iframe Custom Widget**.
+Widget Custom Grist (iframe) pour le document pilotage V2. L’ancien dépôt DNUM est fermé ; les liens d’issues historiques vers `DNUM-SocialGouv/pilotage_studios_grist` restent en archive.
 
 **Grist-first** : toute feature utile aux utilisateurs se conçoit et se livre **d’abord** dans ce widget. L’app web solo suit **en retard**, seulement si besoin perso (portage opt-in — [`docs/portage/`](docs/portage/)). **Pas** de parité d’écrans obligatoire.
 
@@ -142,7 +142,7 @@ npm run build        # tsc + vite build (dist/ pour Pages)
 
 CI : `.github/workflows/pages.yml` — job `build` sur PR et `main` ; deploy Pages uniquement sur push `main`.
 
-URL attendue : `https://dnum-socialgouv.github.io/pilotage_studios_grist/`
+URL attendue : `https://dantes-org.github.io/pilotage_studios/`
 
 ---
 
@@ -159,7 +159,7 @@ URL attendue : `https://dnum-socialgouv.github.io/pilotage_studios_grist/`
 
 Flux : branche → `npm run lint && npm run build` → push → `gh pr create` → CI verte → merge (`gh pr merge --delete-branch`).
 
-Workspace Cursor : ouvrir **uniquement** ce dépôt pour le widget — ne pas développer le widget depuis `pilotage_studios` / `.tmp-pilotage_studios_grist`.
+Workspace Cursor : ouvrir **uniquement** ce dépôt pour le widget.
 
 ---
 
