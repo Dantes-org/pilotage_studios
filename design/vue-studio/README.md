@@ -14,19 +14,15 @@ ou via des liens publics.
 
 Données fictives. Pas de météo Weekly. Pas de connexion Grist.
 
-## Voir le dessin (branche PR, un clic)
+## Voir le dessin (un clic)
 
-Liens **jsDelivr** (rendu HTML, pas le code source) — branche `spike/vue-studio-prototypes-html` :
+Liens [raw.githack](https://raw.githack.com/) (rendu HTML, `Content-Type: text/html`) — branche `main` :
 
-- [Constellation](https://cdn.jsdelivr.net/gh/Dantes-org/pilotage_studios@spike/vue-studio-prototypes-html/design/vue-studio/prototype-constellation-studio.html)
-- [Orbites](https://cdn.jsdelivr.net/gh/Dantes-org/pilotage_studios@spike/vue-studio-prototypes-html/design/vue-studio/prototype-orbites-studio.html)
+- [Constellation](https://raw.githack.com/Dantes-org/pilotage_studios/main/design/vue-studio/prototype-constellation-studio.html)
+- [Orbites](https://raw.githack.com/Dantes-org/pilotage_studios/main/design/vue-studio/prototype-orbites-studio.html)
 
-Secours [raw.githack](https://raw.githack.com/) (mêmes chemins) :
-
-- [Constellation](https://raw.githack.com/Dantes-org/pilotage_studios/spike/vue-studio-prototypes-html/design/vue-studio/prototype-constellation-studio.html)
-- [Orbites](https://raw.githack.com/Dantes-org/pilotage_studios/spike/vue-studio-prototypes-html/design/vue-studio/prototype-orbites-studio.html)
-
-Les liens blob GitHub (`…/blob/…`) montrent le **code**, pas le rendu — à éviter pour le feedback.
+Ne pas utiliser jsDelivr pour les `.html` de ce dépôt : il sert souvent
+`text/plain`. Les liens blob GitHub (`…/blob/…`) montrent le **code**, pas le rendu.
 
 ## Ouvrir en local
 

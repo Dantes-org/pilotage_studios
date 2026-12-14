@@ -1,4 +1,4 @@
-# Checklist PR — pilotage_studios_grist
+# Checklist PR — pilotage_studios
 
 - [ ] Branche ≠ `main` (pas de push direct sur `main`)
 - [ ] `npm run lint` + `npm run build` OK (`lint` = `tsc --noEmit`)
