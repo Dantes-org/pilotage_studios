@@ -37,6 +37,7 @@ import { ReglesMetierRolesPage } from "./pages/regles-metier/ReglesMetierRolesPa
 import { StubPage } from "./pages/StubPage";
 import { AssistantParcPage } from "./pages/AssistantParcPage";
 import { FeuilleDeRoutePage } from "./pages/FeuilleDeRoutePage";
+import { TicketsTraitesPage } from "./pages/TicketsTraitesPage";
 import { WelcomePage } from "./pages/WelcomePage";
 import { WeeklyCoachPage } from "./pages/WeeklyCoachPage";
 import { getEmbedTrust } from "./security/embedTrust";
@@ -66,9 +67,12 @@ export default function App() {
         <MemoryRouter initialEntries={["/"]}>
           <Routes>
             <Route element={<WidgetLayout />}>
-              <Route index element={<WelcomePage />} />
-              {/* Feuille de route : ouvert à tous, hors Page_* (équivalent kanban d’accueil). */}
+              {/* Feuille de route = page d'accueil directe (spec v6, Issue #3), ouverte à tous. */}
+              <Route index element={<FeuilleDeRoutePage />} />
               <Route path="feuille-de-route" element={<FeuilleDeRoutePage />} />
+              <Route path="tickets-traites" element={<TicketsTraitesPage />} />
+              {/* Ancienne page d'accueil conservée hors nav (assistant, Vos retours). */}
+              <Route path="accueil" element={<WelcomePage />} />
               {/* Assistant PARC : ouvert à tous, hors Page_* — faits produits côté serveur. */}
               <Route path="assistant-parc" element={<AssistantParcPage />} />
               <Route
