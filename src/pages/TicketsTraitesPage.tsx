@@ -112,6 +112,12 @@ export function TicketsTraitesPage() {
                 {loading ? "…" : formatTicketsTraitesCount(rows.length, total)}
               </p>
 
+              {loading ? (
+                <p className="fr-text--sm fr-hint-text fr-mb-1w" role="status">
+                  Chargement…
+                </p>
+              ) : null}
+
               {empty ? (
                 <p className="fr-text--sm fr-mb-0">
                   Aucun ticket traité ne correspond à cette recherche. Modifiez les termes
@@ -122,7 +128,9 @@ export function TicketsTraitesPage() {
                   <TableShell className="tickets-traites__table">
                     <table>
                       <caption className="fr-sr-only">
-                        Tickets traités, du plus récent au plus ancien
+                        {sort === "desc"
+                          ? "Tickets traités, du plus récent au plus ancien"
+                          : "Tickets traités, du plus ancien au plus récent"}
                       </caption>
                       <thead>
                         <tr>

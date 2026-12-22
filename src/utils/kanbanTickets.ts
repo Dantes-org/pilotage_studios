@@ -301,6 +301,10 @@ export function sortTicketsByDate(
 ): KanbanTicket[] {
   const sign = direction === "asc" ? 1 : -1;
   return [...items].sort((a, b) => {
+    // Date absente (dateSort = 0) toujours en fin, dans les deux sens de tri.
+    const aMissing = a.dateSort <= 0;
+    const bMissing = b.dateSort <= 0;
+    if (aMissing !== bMissing) return aMissing ? 1 : -1;
     if (a.dateSort !== b.dateSort) {
       return sign * (a.dateSort - b.dateSort);
     }

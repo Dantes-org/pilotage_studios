@@ -64,7 +64,7 @@ export type WelcomeHomeAccess = {
   monCarnetHref: "/cra/declarer" | "/cra/revue-equipe";
   isAdmin: boolean;
   /**
-   * Lien Feuille de route (`/feuille-de-route`) — CTA Admin vers la page dédiée.
+   * CTA Feuille de route (`/`) — CTA Admin vers la page d’accueil.
    */
   includeFeuilleDeRoute?: boolean;
 };
@@ -115,8 +115,8 @@ const CTA_CATALOG: Record<WelcomeCtaId, WelcomeCta> = {
   feuille_de_route: {
     id: "feuille_de_route",
     label: "Feuille de route",
-    href: "/feuille-de-route",
-    description: "Kanban Feedback · Backlog · En cours · Livré",
+    href: "/",
+    description: "Kanban À traiter · Feedback · En cours",
   },
 };
 
