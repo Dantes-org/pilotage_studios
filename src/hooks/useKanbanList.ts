@@ -4,8 +4,10 @@ import { recordsFromFetchTable } from "../gristMap";
 import { getEmbedTrust } from "../security/embedTrust";
 import { fetchAllowlistedTable, KANBAN_TABLE_ID } from "../security/fetchTableAllowlist";
 import {
+  filterDeliveredTickets,
   filterFeedbackColumn,
   groupProductByKanban,
+  groupRoadmapByKanban,
   kanbanTicketFromRecord,
   type KanbanProductGroup,
   type KanbanTicket,
@@ -18,6 +20,10 @@ export type KanbanListData = {
   items: KanbanTicket[];
   feedbackItems: KanbanTicket[];
   productGroups: KanbanProductGroup[];
+  /** Colonnes de la feuille de route (v6 : À traiter · Feedback · En cours). */
+  roadmapGroups: KanbanProductGroup[];
+  /** Colonne Livré — page « Tickets traités ». */
+  deliveredTickets: KanbanTicket[];
   error: string | null;
   /** Recharge après create feedback / update colonne ou corps. */
   reload: () => void;
@@ -35,8 +41,8 @@ function sleep(ms: number): Promise<void> {
 }
 
 /**
- * Charge la table `Kanban` pour l’accueil (Feedback + Backlog / En cours / Livré).
- * Attend la fin du boot PA avant le premier `fetchTable`.
+ * Charge la table `Kanban` pour la feuille de route (À traiter · Feedback · En cours)
+ * et la page Tickets traités (Livré). Attend la fin du boot PA avant le premier `fetchTable`.
  */
 export function useKanbanList(): KanbanListData {
   const pa = useGristPa();
@@ -117,6 +123,8 @@ export function useKanbanList(): KanbanListData {
     items,
     feedbackItems: filterFeedbackColumn(items),
     productGroups: groupProductByKanban(items),
+    roadmapGroups: groupRoadmapByKanban(items),
+    deliveredTickets: filterDeliveredTickets(items),
     error,
     reload,
   };
