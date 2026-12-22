@@ -68,47 +68,55 @@ export function FeuilleDeRoutePage() {
           </div>
 
           {!hasError ? (
-            <div id="colonnes" className="fr-grid-row fr-grid-row--gutters">
-              {roadmapGroups.map((group) => {
-                const countLabel = `${group.column.label} : ${
-                  loading ? "chargement" : group.items.length
-                }`;
-                return (
-                  <section
-                    key={group.column.id}
-                    className="fr-col-12 fr-col-md-4"
-                    aria-labelledby={`col-${group.column.id}`}
-                  >
-                    <div className="welcome-kanban__column-head">
-                      <h2
-                        id={`col-${group.column.id}`}
-                        className="fr-h6 welcome-kanban__column-title"
-                      >
-                        {group.column.label}
-                      </h2>
-                      <Badge small as="span" aria-label={countLabel}>
-                        {loading ? "…" : group.items.length}
-                      </Badge>
-                    </div>
-                    {loading ? (
-                      <p className="fr-text--sm fr-hint-text fr-mb-0" role="status">
-                        Chargement…
-                      </p>
-                    ) : group.items.length > 0 ? (
-                      <ul className="welcome-kanban__list fr-mb-0">
-                        {group.items.map((item) => (
-                          <KanbanCard key={item.id} item={item} onOpen={setTicket} />
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="fr-text--sm fr-hint-text fr-mb-0">
-                        Aucun ticket dans cette colonne.
-                      </p>
-                    )}
-                  </section>
-                );
-              })}
-            </div>
+            <>
+              {/* Une seule région live pour les 3 colonnes (évite une annonce triple). */}
+              {loading ? (
+                <p className="fr-sr-only" role="status">
+                  Chargement de la feuille de route…
+                </p>
+              ) : null}
+              <div id="colonnes" className="fr-grid-row fr-grid-row--gutters">
+                {roadmapGroups.map((group) => {
+                  const countLabel = `${group.column.label} : ${
+                    loading ? "chargement" : group.items.length
+                  }`;
+                  return (
+                    <section
+                      key={group.column.id}
+                      className="fr-col-12 fr-col-md-4"
+                      aria-labelledby={`col-${group.column.id}`}
+                    >
+                      <div className="welcome-kanban__column-head">
+                        <h2
+                          id={`col-${group.column.id}`}
+                          className="fr-h6 welcome-kanban__column-title"
+                        >
+                          {group.column.label}
+                        </h2>
+                        <Badge small as="span" aria-label={countLabel}>
+                          {loading ? "…" : group.items.length}
+                        </Badge>
+                      </div>
+                      {loading ? (
+                        <p className="fr-text--sm fr-hint-text fr-mb-0">
+                          Chargement…
+                        </p>
+                      ) : group.items.length > 0 ? (
+                        <ul className="welcome-kanban__list fr-mb-0">
+                          {group.items.map((item) => (
+                            <KanbanCard key={item.id} item={item} onOpen={setTicket} />
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="fr-text--sm fr-hint-text fr-mb-0">
+                          Aucun ticket dans cette colonne.
+                        </p>
+                      )}
+                    </section>
+                  );
+                })}
+              </div>
+            </>
           ) : null}
         </section>
       </div>
