@@ -25,7 +25,7 @@ Réduire la complexité ; pas d’ajout « au cas où ». Les agents **proposent
 | Exécution | `npm run dev` navigateur | iframe Grist (URL Pages ou localhost) |
 | Auth données | `VITE_GRIST_API_KEY` (REST) | `grist-plugin-api` (ACL utilisateur Grist) |
 | Chrome UI | Header Marianne + Footer | **Navigation seule** (`WidgetNav`) |
-| IA `/analyse` | Backend `/api/assistant/*` | Stub `/analyse` ; **essai** chat sur `/` + FAB ailleurs + service Onyxia `services/assistant-essai/` (LiteLLM hors bundle) |
+| IA `/analyse` | Backend `/api/assistant/*` | Stub `/analyse` ; **essai** chat sur `/accueil` + FAB ailleurs + service Onyxia `services/assistant-essai/` (LiteLLM hors bundle) |
 
 - **Document Grist** : `nei9DeARs5Eo` (pilotage V2).
 - **Installation Grist** : widget Custom → URL personnalisée → accès **full** → Select Data = `Plan_activite` (table ancre V1).
@@ -37,8 +37,10 @@ Réduire la complexité ; pas d’ajout « au cas où ». Les agents **proposent
 
 | Path | Statut V1 |
 |------|-----------|
-| `/` | Accueil par rôle (recherche + **assistant** + Vos retours) — **sans** kanban ni CTA tuiles |
-| `/feuille-de-route` | Feuille de route (kanban Feedback · Backlog · En cours · Livré) — ouvert à tous, hors `Page_*` ; entrée menu compte |
+| `/` | **Feuille de route** (page d’accueil directe : 3 colonnes **À traiter · Feedback · En cours** + CTA « Voir les tickets traités ») — ouvert à tous, hors `Page_*` |
+| `/accueil` | Accueil par rôle, hors nav (recherche + **assistant** embarqué + Vos retours) — **sans** kanban ni CTA tuiles |
+| `/feuille-de-route` | Alias de la feuille de route (`FeuilleDeRoutePage`, 3 colonnes **À traiter · Feedback · En cours**) — ouvert à tous, hors `Page_*` ; entrée menu compte |
+| `/tickets-traites` | **Tickets traités** (`TicketsTraitesPage` — tickets `Livré` : recherche, tri par date, panneau de détail) — ouvert à tous, hors `Page_*` |
 | `/assistant-parc` | Assistant PARC (chat produits Le PARC via service d’essai) — ouvert à tous, hors `Page_*` ; entrée menu compte |
 | `/pa`, `/pa/:id` | Implémenté (liste + fiche) |
 | `/bdc`, `/bdc/:id` | Implémenté (liste + fiche) |
@@ -60,7 +62,7 @@ Réduire la complexité ; pas d’ajout « au cas où ». Les agents **proposent
 
 Nav principale : Accueil, **Weekly Ops** (e-mails listés dans `Weekly_coachs` uniquement, `/weekly`), **Budget** (sous-menu Bons de commande · Plans d’activité · Prestation / CRA · Procès-verbaux — masqué si aucun enfant accessible, typiquement côté Freelance), Produits, Missions, **Équipe**, **Outils** (Récap porteurs · Droits des pages · Spike datatable · Générer un devis · Portage — Admin). **Mon carnet** (menu compte) : Freelance → `/cra/declarer` ; Admin/Resp. → `/cra/revue-equipe` (plus dans Budget). **Documentation** (`/outils/regles-metier`, si `Page_regles_metier`) dans le **menu compte**, pas en nav. Pas de route `/budget`. `/intervenants` redirige vers `/equipe`.
 
-Entrée MemoryRouter : `/` (`WelcomePage` — **accueil par rôle** via `welcomeHomeByRole` / `WelcomeRoleHome` : assistant embarqué + Vos retours). Kanban : route `/feuille-de-route` (`FeuilleDeRoutePage` — table Grist `Kanban` + `Kanban_commentaires`). Pas de Header / Footer DSFR app. Pas de React Router `BrowserRouter` (polluerait l’URL Grist).
+Entrée MemoryRouter : `/` (`FeuilleDeRoutePage` — **feuille de route** : 3 colonnes **À traiter · Feedback · En cours** + CTA « Voir les tickets traités » ; table Grist `Kanban` + `Kanban_commentaires`). `/accueil` (`WelcomePage` — **accueil par rôle** via `welcomeHomeByRole` / `WelcomeRoleHome` : assistant embarqué + Vos retours, hors nav). Alias `/feuille-de-route` ; `/tickets-traites` (`TicketsTraitesPage` — tickets `Livré` : recherche, tri par date, panneau de détail). Pas de Header / Footer DSFR app. Pas de React Router `BrowserRouter` (polluerait l’URL Grist).
 
 **Chrome nav** (`WidgetNav`) : à gauche **Page précédente** (historique MemoryRouter uniquement — désactivé si pile vide ; jamais `window.history` / Grist) ; au centre la nav métier ; à droite **menu compte** (avatar Équipe `EquipeAvatar` / seed `Equipe.Avatar` — panneau type « En-tête connectée » DSFR : identité + liens **Mon carnet** · **Feuille de route** · **Assistant PARC** · **Documentation** selon gardes + **Connexion Assistant** (essai Onyxia, hors `Page_*`) + **Paramètres d’affichage** pour tous — modale DSFR clair/sombre/système, préférence navigateur, hors `Page_*`). Le Retour n’est **pas** dans le menu compte.
 
@@ -75,7 +77,7 @@ Entrée MemoryRouter : `/` (`WelcomePage` — **accueil par rôle** via `welcome
 5. **Produits** ([#3](https://github.com/DNUM-SocialGouv/pilotage_studios_grist/issues/3)) — **livré** (liste + fiche lecture) ; plus tard : forfait ([#36](https://github.com/DNUM-SocialGouv/pilotage_studios_grist/issues/36)), dates←CRA ([#37](https://github.com/DNUM-SocialGouv/pilotage_studios_grist/issues/37)), PV, Évaluations
 6. Analyse page `/analyse` : rester stub ; **Assistant essai** = FAB global (hors `/analyse`) + backend Onyxia — questions métier Grist ensuite
 
-Visibilité users : accueil par rôle sur `/` (assistant intégré) ; feuille de route via menu compte ; **Assistant** aussi en FAB hors `/` (au-dessus du feedback) ; issues rédigées selon [`docs/issues-publiques.md`](docs/issues-publiques.md).
+Visibilité users : feuille de route sur `/` (page d’accueil directe) et via menu compte ; accueil par rôle sur `/accueil` (assistant intégré, hors nav) ; **Assistant** aussi en FAB hors `/accueil` (au-dessus du feedback) ; issues rédigées selon [`docs/issues-publiques.md`](docs/issues-publiques.md).
 
 ---
 
@@ -90,9 +92,9 @@ Visibilité users : accueil par rôle sur `/` (assistant intégré) ; feuille de
 |------|----------|
 | Routes | `src/App.tsx` |
 | Nav | `src/layout/WidgetNav.tsx` + [`widgetNavItems.ts`](src/layout/widgetNavItems.ts) (`WIDGET_NAV_ITEMS`, groupe Budget) + `WidgetNavBackButton` / `WidgetUserMenu` (chrome Retour + menu user) |
-| Pages | `src/pages/WelcomePage.tsx`, `FeuilleDeRoutePage.tsx`, `AssistantParcPage.tsx`, `Pa*.tsx`, `Bdc*.tsx`, `Missions*.tsx`, `Equipe*.tsx`, `Produits*.tsx`, `CraListView.tsx`, `CraDeclarerPage.tsx`, `CraRevueEquipePage.tsx`, `CraRecapPorteursPage.tsx`, `WeeklyCoachPage.tsx`, `regles-metier/*`, `DroitsPagesAdminPage.tsx`, `SpikeDatatablePage.tsx`, `GenererDevisPage.tsx`, `PortageProjetAdminPage.tsx`, `StubPage.tsx` |
+| Pages | `src/pages/WelcomePage.tsx`, `FeuilleDeRoutePage.tsx`, `TicketsTraitesPage.tsx`, `AssistantParcPage.tsx`, `Pa*.tsx`, `Bdc*.tsx`, `Missions*.tsx`, `Equipe*.tsx`, `Produits*.tsx`, `CraListView.tsx`, `CraDeclarerPage.tsx`, `CraRevueEquipePage.tsx`, `CraRecapPorteursPage.tsx`, `WeeklyCoachPage.tsx`, `regles-metier/*`, `DroitsPagesAdminPage.tsx`, `SpikeDatatablePage.tsx`, `GenererDevisPage.tsx`, `PortageProjetAdminPage.tsx`, `StubPage.tsx` |
 | Accueil rôle | [`src/utils/welcomeHomeByRole.ts`](src/utils/welcomeHomeByRole.ts), [`WelcomeRoleHome`](src/components/welcome/WelcomeRoleHome.tsx), recherche [`WelcomeSearchBar`](src/components/welcome/WelcomeSearchBar.tsx) + [`welcomeSearch.ts`](src/utils/welcomeSearch.ts) (lazy Produit/Mission/Personne) |
-| Contenu public | Table Grist `Kanban` + `Kanban_commentaires` (`/feuille-de-route`) ; libellés / parse dans [`src/utils/kanbanTickets.ts`](src/utils/kanbanTickets.ts) |
+| Contenu public | Table Grist `Kanban` + `Kanban_commentaires` (`/`, alias `/feuille-de-route`, `/tickets-traites`) ; libellés / parse dans [`src/utils/kanbanTickets.ts`](src/utils/kanbanTickets.ts) |
 | Données | `src/hooks/useGristPaData.ts`, `useBdcDepensesData.ts`, `useMissionsData.ts`, `useEquipeData.ts`, `useEquipeMemberMissionsData.ts`, `GristPaContext.tsx`, `gristMap.ts`, `gristRest.ts`, `gristAccessToken.ts` |
 | Sécu | `src/security/embedTrust.ts`, `NothingHerePage.tsx`, `ensureFreshBuild.ts`, `fetchTableAllowlist.ts`, `writeTableAllowlist.ts` |
 | Finance / refs | `src/utils/paFinance.ts`, `montantReste.tsx`, `gristReferences.ts`, `equipeBadge.ts` |
@@ -101,7 +103,7 @@ Visibilité users : accueil par rôle sur `/` (assistant intégré) ; feuille de
 | Équipe | `EquipeListView`, `EquipeDetailView`, `EquipeLayout`, `useEquipeData`, `useEquipeMemberMissionsData`, `useEquipeTjmData`, `EquipeFicheMissionsSection`, `EquipeTjmHistorySection`, `EquipeFormDrawer`, `equipeList.ts`, `equipeMemberPrestations.ts`, `equipeFormFields.ts`, `equipeGristWrite.ts`, `equipeTjm.ts`, `equipeTjmGristWrite.ts` |
 | CRA | `CraListView`, `CraDeclarerPage`, `CraRevueEquipePage`, `CraRecapPorteursPage`, `craList.ts`, `craDeclarer.ts`, `craRevueEquipe.ts`, `craExport.ts`, `realiseGristWrite.ts` |
 | Feedback | `FeedbackWidget`, `createKanbanFeedback`, `feedbackPages` (auto Theme/Page), `writeTableAllowlist` ; conversation : `feedbackEquipe` |
-| Assistant (essai) | `AssistantChatPanel` (accueil + tiroir) ; `AssistantWidget` (FAB hors `/`) ; `assistantMissionFacts` (#140) ; `assistantAsk` / `assistantConfig` ; serveur `services/assistant-essai/` — doc [`docs/fonctionnel/assistant/`](docs/fonctionnel/assistant/) |
+| Assistant (essai) | `AssistantChatPanel` (accueil + tiroir) ; `AssistantWidget` (FAB hors `/accueil`) ; `assistantMissionFacts` (#140) ; `assistantAsk` / `assistantConfig` ; serveur `services/assistant-essai/` — doc [`docs/fonctionnel/assistant/`](docs/fonctionnel/assistant/) |
 
 ---
 
@@ -115,7 +117,7 @@ Visibilité users : accueil par rôle sur `/` (assistant intégré) ; feuille de
 | Weekly `/weekly` (lazy) | `Weekly_phase` (phase kanban + drawer suivi : `Meteo` / `Note_ops` / `Membre_equipe` RefList→Equipe), `Weekly_agenda` (sujets / échanges drawer), `Weekly_action` (actions Ops — kanban + drawer + **lier** depuis carte mission / sujet : `Mission` · `Sujet` opt. Ref→`Weekly_agenda`, flag ready), `Weekly_coachs` (allowlist e-mails, lecture) + lecture `Missions` / `Prestations` / `Equipe` / produits |
 | Fiche `/equipe/:id` (lazy, lecture — tarifs + Missions & prestations) | `Equipe_TJM` (grille historique) ; `Missions`, `Prestations` (filtre `Intervenant` = personne) ; avatar = `Equipe.Avatar` (seed) |
 | Fiche `/produits/:id` (lazy, lecture — onglet Missions : prestations + CRA) | `Missions` (filtre `Produit_SDPC`), `Prestations`, `Equipe`, `Realise` (via `loadMissionsTables`) |
-| Feuille de route `/feuille-de-route` (Feedback + produit, lecture + create Feedback + update colonne / corps Admin) | `Kanban` |
+| Feuille de route `/` et alias `/feuille-de-route` ; Tickets traités `/tickets-traites` (Feedback + produit, lecture + create Feedback + update colonne / corps Admin) | `Kanban` |
 | Conversation tickets (create + lecture drawer) | `Kanban_commentaires` |
 | Droits pages session (nav + gardes) | `Acl_profil` (lecture ; create auto si absente ; `Page_*` formules ← `Droits_pages`) |
 | Matrice écrans Admin (`/outils/droits-pages`) | `Droits_pages` (lecture + update ; Owner / Admin ACL) |
