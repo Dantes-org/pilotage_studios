@@ -246,6 +246,7 @@ export function kanbanTicketFromRecord(
   };
 }
 
+/** Ancien filtre de la colonne Feedback (v5) — gardé pour les exports/tests ; la feuille de route passe par `groupRoadmapByKanban`. */
 export function filterFeedbackColumn(items: readonly KanbanTicket[]): KanbanTicket[] {
   return items
     .filter((t) => t.nature === "Feedback" && t.column === "feedback")
@@ -270,6 +271,8 @@ export function groupProductByKanban(items: readonly KanbanTicket[]): KanbanProd
 /**
  * Regroupe les tickets pour la feuille de route (3 colonnes v6).
  * Feedback : plus récent d'abord (id desc) ; autres : `Ordre` puis id.
+ * Un ticket dont `Colonne_kanban` vaut `feedback` reste dans la colonne Feedback
+ * quelle que soit sa `Nature` (verrouillé par test) : pas de perte silencieuse si un Produit y est déplacé.
  */
 export function groupRoadmapByKanban(items: readonly KanbanTicket[]): KanbanProductGroup[] {
   return KANBAN_ROADMAP_COLUMNS.map((column) => {
@@ -320,7 +323,7 @@ export function normalizeTicketSearch(value: string): string {
     .toLowerCase();
 }
 
-/** Recherche Tickets traités : titre, résumé, type, thème, auteur. */
+/** Recherche Tickets traités : titre, résumé ou message de repli, type, thème, auteur. */
 export function filterTicketsTraitesBySearch(
   items: readonly KanbanTicket[],
   query: string,
@@ -328,9 +331,15 @@ export function filterTicketsTraitesBySearch(
   const q = normalizeTicketSearch(query.trim());
   if (!q) return [...items];
   return items.filter((item) =>
-    [item.title, item.resume, item.type, feedbackTypeLabel(item.type), item.theme, item.auteur].some(
-      (field) => normalizeTicketSearch(field).includes(q),
-    ),
+    [
+      item.title,
+      item.resume,
+      item.message,
+      item.type,
+      feedbackTypeLabel(item.type),
+      item.theme,
+      item.auteur,
+    ].some((field) => normalizeTicketSearch(field).includes(q)),
   );
 }
 
