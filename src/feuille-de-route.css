@@ -1,0 +1,94 @@
+/* Feuille de route & Tickets traités — spec v6 (complète les styles welcome-kanban de index.css). */
+.page-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.page-tete > div {
+  flex: 1 1 20rem;
+}
+
+.page-tete .fr-btn {
+  min-height: 2.75rem;
+}
+
+.resume-2l {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.welcome-kanban__card-btn {
+  min-height: 2.75rem;
+}
+
+/* Tickets traités */
+.tickets-traites__count {
+  margin-bottom: 0.75rem;
+}
+
+.tickets-traites__sort {
+  appearance: none;
+  align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  gap: 0.25rem;
+  padding: 0;
+}
+
+.tickets-traites__sort:focus-visible {
+  outline: 2px solid var(--border-action-high-blue-france);
+  outline-offset: 2px;
+}
+
+.tickets-traites__open {
+  min-height: 2.75rem;
+}
+
+.tickets-traites__cards {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tickets-traites__card {
+  background: var(--background-alt-grey);
+  border: 1px solid var(--border-default-grey);
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+}
+
+.tickets-traites__card .fr-btn {
+  min-height: 2.75rem;
+}
+
+.tickets-traites__skeleton {
+  background: var(--border-default-grey);
+  border-radius: 0.25rem;
+  display: block;
+  height: 1rem;
+  opacity: 0.6;
+  width: 100%;
+}
+
+@media (max-width: 47.99em) {
+  .tickets-traites__table {
+    display: none;
+  }
+
+  .tickets-traites__cards {
+    display: flex;
+  }
+}
