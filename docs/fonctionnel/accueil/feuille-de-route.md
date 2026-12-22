@@ -24,9 +24,10 @@ L’ancien accueil par rôle (recherche, assistant, Vos retours) reste accessibl
 | Libellé « Backlog » | Renommé **« À traiter »** partout dans l’interface (`KANBAN_COLUMN_LABEL`, libellés d’accessibilité). **Seul le libellé change** : l’identifiant technique `backlog`, les données Grist et le schéma sont inchangés — aucune migration |
 | Carte | Composant `KanbanCard` existant : titre, **un seul badge** (Feedback → type Idée / Bug / Question en `purple-glycine` ; Produit → statut À venir `info`, Plus tard sans classe, En cours `new`), thème (masqué si vide), résumé limité à 2 lignes (`.resume-2l`), méta « Auteur · date » (« Léa · 17 déc. 2026 »), « Voir la fiche » non focusable. Un seul bouton par carte |
 | Clic carte | Ouvre le tiroir « fiche » (`TicketDrawer` existant, `<dialog>` latéral droit `min(48rem, 94vw)`) : conversation, déplacement de colonne Admin, édition Résumé / Détail Admin |
-| États | **Normal** ; **Chargement** (compteurs « … », « Chargement… » par colonne) ; **Vide** (3 colonnes, compteur 0, « Aucun ticket dans cette colonne. ») ; **Erreur** (colonnes retirées, alerte + « Réessayer » ; en-tête et CTA conservés) |
-| Accessibilité | Cibles ≥ 44 px, focus visible, ordre de tabulation À traiter → Feedback → En cours, `role="status"` sur le chargement, `role="alert"` sur l’erreur |
+| États | **Normal** ; **Chargement** (compteurs « … », message « Chargement… » par colonne — une seule région live `role="status"` : « Chargement de la feuille de route… ») ; **Vide** (3 colonnes, compteur 0, « Aucun ticket dans cette colonne. ») ; **Erreur** (colonnes retirées, alerte + « Réessayer » ; en-tête et CTA conservés) |
+| Accessibilité | Cibles ≥ 44 px, focus visible, ordre de tabulation À traiter → Feedback → En cours, une seule région `role="status"` sur le chargement, `role="alert"` sur l’erreur |
 | Feedback flottant | Bouton « Un retour ? » reste disponible sur cette page |
+| Assistant | FAB « Assistant » présent sur cette page (le panneau n’y est pas embarqué) ; masqué sur `/accueil` (panneau déjà embarqué) et sur `/assistant-parc` |
 | Nav | `WidgetNav` inchangé (pas de Header / Footer DSFR, pas de Marianne, une seule iframe, `MemoryRouter`) |
 
 ### Droits / `Page_*`
