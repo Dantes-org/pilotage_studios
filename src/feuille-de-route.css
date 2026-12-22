@@ -42,7 +42,8 @@
   display: inline-flex;
   font: inherit;
   gap: 0.25rem;
-  padding: 0;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
 }
 
 .tickets-traites__sort:focus-visible {
