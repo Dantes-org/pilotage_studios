@@ -5,8 +5,6 @@ import { getEmbedTrust } from "../security/embedTrust";
 import { fetchAllowlistedTable, KANBAN_TABLE_ID } from "../security/fetchTableAllowlist";
 import {
   filterDeliveredTickets,
-  filterFeedbackColumn,
-  groupProductByKanban,
   groupRoadmapByKanban,
   kanbanTicketFromRecord,
   type KanbanProductGroup,
@@ -18,8 +16,6 @@ export type KanbanListStatus = "loading" | "ok" | "empty" | "error" | "standalon
 export type KanbanListData = {
   status: KanbanListStatus;
   items: KanbanTicket[];
-  feedbackItems: KanbanTicket[];
-  productGroups: KanbanProductGroup[];
   /** Colonnes de la feuille de route (v6 : À traiter · Feedback · En cours). */
   roadmapGroups: KanbanProductGroup[];
   /** Colonne Livré — page « Tickets traités ». */
@@ -28,8 +24,6 @@ export type KanbanListData = {
   /** Recharge après create feedback / update colonne ou corps. */
   reload: () => void;
 };
-
-const INITIAL_GROUPS = groupProductByKanban([]);
 
 const FETCH_MAX_ATTEMPTS = 3;
 const FETCH_RETRY_MS = 250;
@@ -121,13 +115,9 @@ export function useKanbanList(): KanbanListData {
   return {
     status,
     items,
-    feedbackItems: filterFeedbackColumn(items),
-    productGroups: groupProductByKanban(items),
     roadmapGroups: groupRoadmapByKanban(items),
     deliveredTickets: filterDeliveredTickets(items),
     error,
     reload,
   };
 }
-
-export { INITIAL_GROUPS as emptyKanbanProductGroups };
