@@ -1,5 +1,5 @@
 /**
- * FAB + tiroir flottant Assistant — hors page d’accueil (l’accueil embarque le panneau).
+ * FAB + tiroir flottant Assistant — hors page d’accueil (/accueil embarque le panneau).
  */
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -28,11 +28,11 @@ export function AssistantWidget() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const path = location.pathname;
-  const onHome = path === "/";
+  const onHome = path === "/accueil";
   const onAssistantParc =
     path === "/assistant-parc" || path.startsWith("/assistant-parc/");
 
-  // Accueil et Assistant PARC embarquent déjà le chat — pas de FAB Pilotage doublon.
+  // Accueil par rôle (/accueil) et Assistant PARC embarquent déjà le chat — pas de FAB Pilotage doublon.
   if (onHome || onAssistantParc) {
     return null;
   }
