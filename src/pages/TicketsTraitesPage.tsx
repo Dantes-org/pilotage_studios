@@ -59,7 +59,7 @@ export function TicketsTraitesPage() {
             </div>
             <Link
               className="fr-btn fr-btn--secondary fr-btn--icon-left fr-icon-arrow-left-s-line"
-              to="/"
+              to="/feuille-de-route"
             >
               Retour à la feuille de route
             </Link>

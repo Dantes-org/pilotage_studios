@@ -8,7 +8,7 @@ import { subscribeKanbanReload } from "../utils/feedbackOpen";
 import type { KanbanTicket } from "../utils/kanbanTickets";
 
 /**
- * Feuille de route (spec v6) — page d'accueil directe du widget.
+ * Feuille de route (spec v6) — page dédiée /feuille-de-route.
  * 3 colonnes dans l'ordre DOM et visuel : À traiter · Feedback · En cours.
  * « Livré » vit sur la page dédiée /tickets-traites. Ouverte à tous (hors `Page_*`).
  */
