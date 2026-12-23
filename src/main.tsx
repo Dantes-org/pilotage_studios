@@ -4,6 +4,7 @@ import { startReactDsfr } from "@codegouvfr/react-dsfr/spa";
 import "@codegouvfr/react-dsfr/dsfr/dsfr.min.css";
 import "@codegouvfr/react-dsfr/dsfr/utility/icons/icons.min.css";
 import "./index.css";
+import "./feuille-de-route.css";
 import App from "./App";
 import { ensureFreshBuild } from "./security/ensureFreshBuild";
 

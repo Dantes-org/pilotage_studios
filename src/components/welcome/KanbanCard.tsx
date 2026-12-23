@@ -1,6 +1,7 @@
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import {
   badgeClassForFeedbackType,
+  feedbackTypeLabel,
   KANBAN_STATUS_BADGE_CLASS,
   KANBAN_STATUS_LABEL,
   prenomFromAuteur,
@@ -20,14 +21,23 @@ export type KanbanCardProps = {
 };
 
 /**
- * Carte kanban unifiée (Feedback + Produit) — même structure visuelle partout.
- * Titre · badge(s) · thème · résumé · méta (auteur · date) · Ouvrir.
+ * Carte kanban unifiée (Feedback + Produit) — gabarit DSFR v6.
+ * Titre · un seul badge · thème (masqué si vide) · résumé 2 lignes · méta · « Voir la fiche ».
+ * Un seul bouton par carte ; « Voir la fiche » est une simple affordance non focusable.
  */
 export function KanbanCard({ item, onOpen }: KanbanCardProps) {
   const resume = truncate(
     (item.resume || (item.nature === "Feedback" ? item.message : "")).trim(),
     RESUME_MAX,
   );
+  const badgeLabel =
+    item.nature === "Feedback"
+      ? feedbackTypeLabel(item.type)
+      : KANBAN_STATUS_LABEL[item.status];
+  const badgeClass =
+    item.nature === "Feedback"
+      ? badgeClassForFeedbackType(item.type)
+      : KANBAN_STATUS_BADGE_CLASS[item.status];
   const meta = [
     item.auteur && item.auteur !== "Anonyme" ? prenomFromAuteur(item.auteur) : "",
     item.dateLabel,
@@ -44,20 +54,18 @@ export function KanbanCard({ item, onOpen }: KanbanCardProps) {
       >
         <div className="welcome-roadmap__item-head">
           <span className="welcome-roadmap__title">{item.title}</span>{" "}
-          {item.nature === "Feedback" ? (
-            <Badge small as="span" className={badgeClassForFeedbackType(item.type)}>
-              {item.type}
+          {badgeLabel ? (
+            <Badge small as="span" className={badgeClass}>
+              {badgeLabel}
             </Badge>
-          ) : (
-            <Badge small as="span" className={KANBAN_STATUS_BADGE_CLASS[item.status]}>
-              {KANBAN_STATUS_LABEL[item.status]}
-            </Badge>
-          )}
+          ) : null}
         </div>
         {item.theme ? (
           <p className="fr-text--xs fr-mb-1w fr-hint-text">{item.theme}</p>
         ) : null}
-        {resume ? <p className="fr-text--sm fr-mb-1w fr-mt-1w">{resume}</p> : null}
+        {resume ? (
+          <p className="fr-text--sm fr-mb-1w fr-mt-1w resume-2l">{resume}</p>
+        ) : null}
         {meta ? <p className="fr-text--xs fr-mb-0 fr-hint-text">{meta}</p> : null}
         <span className="welcome-kanban__card-open fr-mt-1w">Voir la fiche</span>
       </button>

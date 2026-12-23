@@ -37,6 +37,7 @@ import { ReglesMetierRolesPage } from "./pages/regles-metier/ReglesMetierRolesPa
 import { StubPage } from "./pages/StubPage";
 import { AssistantParcPage } from "./pages/AssistantParcPage";
 import { FeuilleDeRoutePage } from "./pages/FeuilleDeRoutePage";
+import { TicketsTraitesPage } from "./pages/TicketsTraitesPage";
 import { WelcomePage } from "./pages/WelcomePage";
 import { WeeklyCoachPage } from "./pages/WeeklyCoachPage";
 import { getEmbedTrust } from "./security/embedTrust";
@@ -69,6 +70,7 @@ export default function App() {
               <Route index element={<WelcomePage />} />
               {/* Feuille de route : ouvert à tous, hors Page_* (équivalent kanban d’accueil). */}
               <Route path="feuille-de-route" element={<FeuilleDeRoutePage />} />
+              <Route path="tickets-traites" element={<TicketsTraitesPage />} />
               {/* Assistant PARC : ouvert à tous, hors Page_* — faits produits côté serveur. */}
               <Route path="assistant-parc" element={<AssistantParcPage />} />
               <Route

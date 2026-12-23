@@ -116,7 +116,7 @@ const CTA_CATALOG: Record<WelcomeCtaId, WelcomeCta> = {
     id: "feuille_de_route",
     label: "Feuille de route",
     href: "/feuille-de-route",
-    description: "Kanban Feedback · Backlog · En cours · Livré",
+    description: "Kanban À traiter · Feedback · En cours",
   },
 };
 

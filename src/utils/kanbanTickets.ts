@@ -13,9 +13,9 @@ export type KanbanColumn = {
   label: string;
 };
 
-/** Colonnes produit (hors Feedback, affiché à part). */
+/** Colonnes produit (hors Feedback). « Livré » reste disponible pour le tiroir Admin. */
 export const KANBAN_PRODUCT_COLUMNS: KanbanColumn[] = [
-  { id: "backlog", label: "Backlog" },
+  { id: "backlog", label: "À traiter" },
   { id: "en_cours", label: "En cours" },
   { id: "livre", label: "Livré" },
 ];
@@ -23,6 +23,17 @@ export const KANBAN_PRODUCT_COLUMNS: KanbanColumn[] = [
 export const KANBAN_ALL_COLUMNS: KanbanColumn[] = [
   { id: "feedback", label: "Feedback" },
   ...KANBAN_PRODUCT_COLUMNS,
+];
+
+/**
+ * Colonnes affichées sur la feuille de route (spec v6) :
+ * À traiter · Feedback · En cours — dans cet ordre visuel ET dans le DOM.
+ * « Livré » vit sur la page dédiée « Tickets traités ».
+ */
+export const KANBAN_ROADMAP_COLUMNS: KanbanColumn[] = [
+  { id: "backlog", label: "À traiter" },
+  { id: "feedback", label: "Feedback" },
+  { id: "en_cours", label: "En cours" },
 ];
 
 export const KANBAN_STATUS_LABEL: Record<KanbanStatutProduit, string> = {
@@ -41,7 +52,7 @@ export const KANBAN_STATUS_BADGE_CLASS: Record<KanbanStatutProduit, string> = {
 
 export const KANBAN_COLUMN_LABEL: Record<KanbanColumnId, string> = {
   feedback: "Feedback",
-  backlog: "Backlog",
+  backlog: "À traiter",
   en_cours: "En cours",
   livre: "Livré",
 };
@@ -49,8 +60,7 @@ export const KANBAN_COLUMN_LABEL: Record<KanbanColumnId, string> = {
 /**
  * Classe badge DSFR pour une colonne kanban.
  * Réutilise `KANBAN_STATUS_BADGE_CLASS` via `statutProduitForColumn` ;
- * Feedback = `purple-glycine` (même accent que Nature Feedback dans le drawer —
- * sinon conflité avec En cours → `current` / `new`).
+ * Feedback = `purple-glycine`.
  */
 export function badgeClassForKanbanColumn(column: KanbanColumnId): string {
   if (column === "feedback") {
@@ -87,6 +97,7 @@ export type KanbanTicket = {
   auteur: string;
   /** E-mail auteur Feedback (filtre « mes retours »). */
   email: string;
+  /** Valeur Grist brute (vide si absente) — libellé via `ticketTypeLabel`. */
   type: string;
   page: string;
   message: string;
@@ -226,7 +237,7 @@ export function kanbanTicketFromRecord(
     dateSort: kanbanDateSortKey(record.Date),
     auteur: asString(record.Auteur) || "Anonyme",
     email: asString(record.Email),
-    type: type || "Retour",
+    type,
     page: asString(record.Page),
     message: asString(record.Message),
     niveauGene: asString(record.Niveau_gene),
@@ -235,6 +246,7 @@ export function kanbanTicketFromRecord(
   };
 }
 
+/** Ancien filtre de la colonne Feedback (v5) — gardé pour les exports/tests ; la feuille de route passe par `groupRoadmapByKanban`. */
 export function filterFeedbackColumn(items: readonly KanbanTicket[]): KanbanTicket[] {
   return items
     .filter((t) => t.nature === "Feedback" && t.column === "feedback")
@@ -256,6 +268,89 @@ export function groupProductByKanban(items: readonly KanbanTicket[]): KanbanProd
   });
 }
 
+/**
+ * Regroupe les tickets pour la feuille de route (3 colonnes v6).
+ * Feedback : plus récent d'abord (id desc) ; autres : `Ordre` puis id.
+ * Un ticket dont `Colonne_kanban` vaut `feedback` reste dans la colonne Feedback
+ * quelle que soit sa `Nature` (verrouillé par test) : pas de perte silencieuse si un Produit y est déplacé.
+ */
+export function groupRoadmapByKanban(items: readonly KanbanTicket[]): KanbanProductGroup[] {
+  return KANBAN_ROADMAP_COLUMNS.map((column) => {
+    const columnItems = items.filter((item) => item.column === column.id);
+    if (column.id === "feedback") {
+      return { column, items: columnItems.sort((a, b) => b.id - a.id) };
+    }
+    return {
+      column,
+      items: columnItems.sort((a, b) => {
+        if (a.ordre !== b.ordre) return a.ordre - b.ordre;
+        return a.id - b.id;
+      }),
+    };
+  });
+}
+
+/** Tickets de la colonne « Livré » (page Tickets traités). */
+export function filterDeliveredTickets(items: readonly KanbanTicket[]): KanbanTicket[] {
+  return items.filter((item) => item.column === "livre");
+}
+
+export type TicketsTraitesSort = "desc" | "asc";
+
+/** Tri par date (plus récent d'abord par défaut) ; date absente en fin. */
+export function sortTicketsByDate(
+  items: readonly KanbanTicket[],
+  direction: TicketsTraitesSort = "desc",
+): KanbanTicket[] {
+  const sign = direction === "asc" ? 1 : -1;
+  return [...items].sort((a, b) => {
+    // Date absente (dateSort = 0) toujours en fin, dans les deux sens de tri.
+    const aMissing = a.dateSort <= 0;
+    const bMissing = b.dateSort <= 0;
+    if (aMissing !== bMissing) return aMissing ? 1 : -1;
+    if (a.dateSort !== b.dateSort) {
+      return sign * (a.dateSort - b.dateSort);
+    }
+    return sign * (a.id - b.id);
+  });
+}
+
+/** Minuscules + sans accents (recherche « idée » trouve « Idée »). */
+export function normalizeTicketSearch(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+/** Recherche Tickets traités : titre, résumé ou message de repli, type, thème, auteur. */
+export function filterTicketsTraitesBySearch(
+  items: readonly KanbanTicket[],
+  query: string,
+): KanbanTicket[] {
+  const q = normalizeTicketSearch(query.trim());
+  if (!q) return [...items];
+  return items.filter((item) =>
+    [
+      item.title,
+      item.resume,
+      item.message,
+      item.type,
+      feedbackTypeLabel(item.type),
+      item.theme,
+      item.auteur,
+    ].some((field) => normalizeTicketSearch(field).includes(q)),
+  );
+}
+
+/** Libellé compteur : « 12 tickets affichés », « 3 tickets affichés sur 12 ». */
+export function formatTicketsTraitesCount(shown: number, total: number): string {
+  if (total <= 0 || shown <= 0) return "0 ticket affiché";
+  const plural = (n: number) => `${n} ticket${n === 1 ? "" : "s"} affiché${n === 1 ? "" : "s"}`;
+  if (shown < total) return `${plural(shown)} sur ${total}`;
+  return plural(total);
+}
+
 /** Sync badge produit quand un Admin change de colonne. */
 export function statutProduitForColumn(column: KanbanColumnId): KanbanStatutProduit {
   if (column === "livre") return "done";
@@ -264,12 +359,27 @@ export function statutProduitForColumn(column: KanbanColumnId): KanbanStatutProd
   return "later";
 }
 
-export function badgeClassForFeedbackType(type: string): string {
+/**
+ * Libellé lisible d'un type Feedback Grist (Anomalie / Suggestion / Question)
+ * pour les badges et le tableau : Bug / Idée / Question (spec v6).
+ */
+export function feedbackTypeLabel(type: string): string {
   const t = type.trim().toLowerCase();
-  if (t === "anomalie") return "fr-badge--error";
-  if (t === "suggestion") return "fr-badge--info";
-  if (t === "question") return "fr-badge--new";
-  return "";
+  if (t === "anomalie") return "Bug";
+  if (t === "suggestion") return "Idée";
+  if (t === "question") return "Question";
+  return type.trim();
+}
+
+/** Type affiché d'un ticket : libellé Feedback mappé, sinon valeur brute. */
+export function ticketTypeLabel(ticket: Pick<KanbanTicket, "nature" | "type">): string {
+  if (!ticket.type) return "";
+  return ticket.nature === "Feedback" ? feedbackTypeLabel(ticket.type) : ticket.type;
+}
+
+/** Badge type Feedback : Idée / Bug / Question en purple-glycine (valeur vide → aucun). */
+export function badgeClassForFeedbackType(type: string): string {
+  return type.trim() ? "fr-badge--purple-glycine" : "";
 }
 
 /**
