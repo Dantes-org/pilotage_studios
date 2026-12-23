@@ -15,7 +15,7 @@ Liste tous les tickets **livrés** (Feedback et Produit) de la colonne Grist `li
 
 | Élément | Détail |
 |---------|--------|
-| En-tête | `h1` « Tickets traités » + sous-titre ; à droite, bouton secondaire « Retour à la feuille de route » (routeur interne → `/`) |
+| En-tête | `h1` « Tickets traités » + sous-titre ; à droite, bouton secondaire « Retour à la feuille de route » (routeur interne → `/feuille-de-route`) |
 | Recherche | `fr-search-bar`, libellé « Rechercher un ticket traité » ; filtre **titre, résumé (ou message de repli d’un Feedback sans résumé), type (libellé affiché), thème, auteur**, insensible à la casse et aux accents, à la saisie et sur validation ; champ vide → tous les tickets |
 | Compteur | `role="status"` `aria-live="polite"` : « 12 tickets affichés » ; « 3 tickets affichés sur 12 » uniquement quand la recherche masque des tickets (`shown < total` ; une recherche qui ramène tout affiche « 12 tickets affichés ») ; « 1 ticket affiché » ; « 0 ticket affiché » |
 | Tableau (desktop) | `Titre · Nature · Type · Auteur · Date · Ouvrir` ; trié **du plus récent au plus ancien** par défaut ; seule **Date** est triable (bouton ≥ 44 px, `aria-sort` `descending` puis `ascending`) ; date « 17 déc. 2026 » ; fin de ligne : bouton « Ouvrir » (`aria-label` « Ouvrir le ticket <titre> », ≥ 44 px) ; une date absente reste en fin de tri dans les deux sens |
